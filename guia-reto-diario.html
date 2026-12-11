@@ -47,5 +47,12 @@
 <a href="index.html">Inicio</a><a href="guias.html">Guías</a><a href="acerca.html">Acerca de</a><a href="privacidad.html">Privacidad</a><a href="contacto.html">Contacto</a><a href="https://ko-fi.com/elchetx" target="_blank" rel="noopener">Apoya en Ko-fi</a>
 <p>TierBeat lo hace y mantiene elchetx. No está afiliado a Apple, Deezer ni a ninguna plataforma de música; los nombres y portadas pertenecen a sus dueños.</p>
 </footer>
+<script>
+/* La etiqueta "Publicidad" solo aparece cuando Google sí entregó un anuncio */
+document.querySelectorAll(".ad ins").forEach(i=>{
+  const b=i.parentElement,f=()=>b.classList.toggle("ok",i.getAttribute("data-ad-status")==="filled");
+  new MutationObserver(f).observe(i,{attributes:true,attributeFilter:["data-ad-status"]});f();
+});
+</script>
 </body>
 </html>

@@ -151,7 +151,8 @@ select{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);b
 .lc.sel{outline:3px solid var(--hot);outline-offset:-3px}
 #gmb .hint{margin:10px 0 0}#gmb .b{margin:0}#gmp{margin-top:12px!important}
 .ad{max-width:728px;margin:22px auto;text-align:center;overflow:hidden}.ad:has(ins[data-ad-status="unfilled"]){display:none}
-.ad small{display:block;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.ad small{display:none;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.ad.ok small{display:block}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3114572613314166"
      crossorigin="anonymous"></script>
@@ -1457,6 +1458,13 @@ $("#dmk").onclick=()=>shareImg($("#dout"),"reto-diario-"+D.today+".png","Reto di
   big:D.win?D.g.length+" de 6":"X de 6",small:D.win?"Racha: "+dStreak()+(dStreak()===1?" día":" días"):"No la adivinaste hoy"});
 
 if(location.hash==="#acerca")location.replace("acerca.html");else if(location.hash==="#adivina")showView(4);else if(location.hash==="#torneo")showView(5);else if(location.hash==="#reto")showView(6);
+</script>
+<script>
+/* La etiqueta "Publicidad" solo aparece cuando Google sí entregó un anuncio */
+document.querySelectorAll(".ad ins").forEach(i=>{
+  const b=i.parentElement,f=()=>b.classList.toggle("ok",i.getAttribute("data-ad-status")==="filled");
+  new MutationObserver(f).observe(i,{attributes:true,attributeFilter:["data-ad-status"]});f();
+});
 </script>
 <script>
 /* Diagnóstico de anuncios: abre la página con ?adsdebug al final de la dirección */
