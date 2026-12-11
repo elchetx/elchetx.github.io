@@ -1458,5 +1458,25 @@ $("#dmk").onclick=()=>shareImg($("#dout"),"reto-diario-"+D.today+".png","Reto di
 
 if(location.hash==="#acerca")location.replace("acerca.html");else if(location.hash==="#adivina")showView(4);else if(location.hash==="#torneo")showView(5);else if(location.hash==="#reto")showView(6);
 </script>
+<script>
+/* Diagnóstico de anuncios: abre la página con ?adsdebug al final de la dirección */
+if(/[?&]adsdebug/.test(location.search)){
+  const box=document.createElement("div");
+  box.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#000d;color:#fff;font:12px/1.5 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;max-height:45vh;overflow:auto";
+  document.body.append(box);
+  const st=document.createElement("style");st.textContent=".ad{display:block!important;outline:2px dashed #f5a623;min-height:40px}";document.head.append(st);
+  let adstxt="ads.txt: consultando…";
+  fetch("ads.txt",{cache:"no-store"}).then(r=>r.text().then(t=>{adstxt="ads.txt: HTTP "+r.status+" | "+t.trim().split("\n")[0]})).catch(()=>{adstxt="ads.txt: no se pudo leer"});
+  const rep=()=>{
+    const L=["Versión con diagnóstico: sí","Dirección: "+location.href.split("?")[0],
+      "Script de AdSense: "+(window.adsbygoogle&&window.adsbygoogle.loaded?"cargado":"NO cargado (bloqueador de anuncios, red o dirección distinta)"),adstxt];
+    document.querySelectorAll("ins.adsbygoogle").forEach((i,k)=>{
+      L.push("Anuncio "+(k+1)+": ancho="+i.offsetWidth+" | enviado="+(i.dataset.pushed?"sí":"no")+" | procesado="+(i.getAttribute("data-adsbygoogle-status")||"no")+" | relleno="+(i.getAttribute("data-ad-status")||"sin respuesta aún"));
+    });
+    box.textContent=L.join("\n");
+  };
+  rep();setInterval(rep,2000);
+}
+</script>
 </body>
 </html>
