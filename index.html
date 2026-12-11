@@ -1478,8 +1478,11 @@ if(/[?&]adsdebug/.test(location.search)){
   const rep=()=>{
     const L=["Versión con diagnóstico: sí","Dirección: "+location.href.split("?")[0],
       "Script de AdSense: "+(window.adsbygoogle&&window.adsbygoogle.loaded?"cargado":"NO cargado (bloqueador de anuncios, red o dirección distinta)"),adstxt];
-    document.querySelectorAll("ins.adsbygoogle").forEach((i,k)=>{
-      L.push("Anuncio "+(k+1)+": ancho="+i.offsetWidth+" | enviado="+(i.dataset.pushed?"sí":"no")+" | procesado="+(i.getAttribute("data-adsbygoogle-status")||"no")+" | relleno="+(i.getAttribute("data-ad-status")||"sin respuesta aún"));
+    const auto=[...document.querySelectorAll("ins.adsbygoogle")].filter(i=>!i.closest(".ad"));
+    const fijo=auto.filter(i=>{for(let e=i;e&&e!==document.body;e=e.parentElement){if(getComputedStyle(e).position==="fixed")return true}return false});
+    L.push("Anuncios AUTOMÁTICOS de Google: "+auto.length+" (superpuestos o fijos en pantalla: "+fijo.length+")");
+    document.querySelectorAll(".ad ins.adsbygoogle").forEach((i,k)=>{
+      L.push("Anuncio propio "+(k+1)+": ancho="+i.offsetWidth+" | enviado="+(i.dataset.pushed?"sí":"no")+" | procesado="+(i.getAttribute("data-adsbygoogle-status")||"no")+" | relleno="+(i.getAttribute("data-ad-status")||"sin respuesta aún"));
     });
     box.textContent=L.join("\n");
   };
